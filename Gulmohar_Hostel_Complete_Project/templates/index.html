@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gulmohar Hostel | Smart HMS - REC Kannauj</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: { red: '#dc2626', dark: '#991b1b', blue: '#1e3a8a', light: '#eff6ff' }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        #sidebar { transition: transform 0.3s ease-in-out; }
+        #main-wrapper { transition: margin-left 0.3s ease-in-out; }
+        
+        /* Print Styles for Gate Pass */
+        @media print {
+            body * { visibility: hidden; }
+            #gatepass-area, #gatepass-area * { visibility: visible; }
+            #gatepass-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 20px; box-shadow: none; border: none; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-6 right-6 z-[60] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ======================= LOGIN SCREEN ======================= -->
+    <div id="login-view" class="min-h-screen flex flex-col lg:flex-row bg-white relative overflow-hidden">
+        <div class="absolute top-[-10%] left-[-5%] w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute bottom-[-10%] right-[-5%] w-96 h-96 bg-red-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <!-- LEFT SIDE -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-8 lg:p-16 relative z-10">
+            <div class="max-w-xl w-full animate-slide-up">
+                <div class="flex items-center gap-4 mb-8 border-l-4 border-brand-blue pl-4">
+                    <div>
+                        <h2 class="text-2xl lg:text-3xl font-extrabold text-brand-blue leading-tight">Rajkiya Engineering<br>College, Kannauj</h2>
+                        <p class="text-sm font-semibold text-slate-500 mt-1 italic">Uttar Pradesh, India</p>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <h1 class="text-5xl lg:text-6xl font-extrabold text-brand-blue tracking-tight mb-2">Gulmohar <span class="text-brand-red">Hostel</span></h1>
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="h-[1px] w-12 bg-slate-300"></div>
+                        <p class="text-lg font-bold text-slate-700">Smart Hostel Management System</p>
+                        <div class="h-[1px] w-12 bg-slate-300"></div>
+                    </div>
+                    <p class="text-xl text-slate-500 mt-6 font-medium italic">A Smart Stay... A <span class="text-brand-red font-bold not-italic">Better Tomorrow...</span></p>
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 mt-8 bg-white/50 p-6 rounded-2xl border border-slate-100 shadow-sm backdrop-blur-sm">
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-red-50 text-brand-red flex items-center justify-center group-hover:bg-brand-red group-hover:text-white transition-colors"><i class="fa-solid fa-house-chimney"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Room<br>Allocation</span></div>
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors"><i class="fa-solid fa-clipboard-list"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Complaint<br>Tracking</span></div>
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition-colors"><i class="fa-solid fa-indian-rupee-sign"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Fee<br>Management</span></div>
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-colors"><i class="fa-solid fa-calendar-days"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Leave<br>Management</span></div>
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors"><i class="fa-solid fa-bowl-food"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Mess<br>Management</span></div>
+                    <div class="flex flex-col items-center gap-2 group cursor-default"><div class="w-10 h-10 rounded-full bg-yellow-50 text-yellow-500 flex items-center justify-center group-hover:bg-yellow-500 group-hover:text-white transition-colors"><i class="fa-solid fa-bell"></i></div><span class="text-[10px] font-bold text-slate-600 text-center leading-tight">Notifications<br>& Reports</span></div>
+                </div>
+                <div class="mt-12 flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest"><span>REC Kannauj</span><span class="w-1 h-1 rounded-full bg-slate-300"></span><span>Excellence in Education</span></div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 relative z-10 bg-slate-50/50">
+            <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl shadow-slate-200/50 border border-slate-100 p-8 animate-slide-up relative overflow-hidden">
+                <div class="absolute top-6 right-6 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Hostel</div>
+                <div class="mb-8 mt-4 text-center">
+                    <h2 class="text-3xl font-extrabold text-brand-blue">Sign in to <span class="text-brand-red">Gulmohar HMS</span></h2>
+                    <div class="flex items-center justify-center gap-3 mt-2"><div class="h-[1px] w-8 bg-slate-200"></div><p class="text-sm font-semibold text-slate-500">Smart Hostel Management System</p><div class="h-[1px] w-8 bg-slate-200"></div></div>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-xl mb-8">
+                    <button onclick="selectLoginRole('admin')" id="tab-admin" class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-brand-red text-white shadow-md flex items-center justify-center gap-2"><i class="fa-solid fa-shield-halved"></i> Warden / Admin</button>
+                    <button onclick="selectLoginRole('student')" id="tab-student" class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 hover:text-brand-blue flex items-center justify-center gap-2"><i class="fa-solid fa-user-graduate"></i> Student Portal</button>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-5">
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-brand-blue transition-colors"><i class="fa-regular fa-envelope"></i></div>
+                        <input type="text" id="login-user" required value="warden@reckannauj.ac.in" class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 outline-none transition-all font-medium text-slate-700 placeholder-slate-400" placeholder="Email Address or Roll Number">
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-brand-blue transition-colors"><i class="fa-solid fa-lock"></i></div>
+                        <input type="password" id="login-pass" required value="admin123" class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 outline-none transition-all font-medium text-slate-700 placeholder-slate-400" placeholder="Password">
+                        <div onclick="togglePassVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-slate-400 hover:text-brand-blue"><i id="pass-eye" class="fa-regular fa-eye-slash"></i></div>
+                    </div>
+                    <button type="submit" id="login-btn" class="w-full py-4 bg-brand-red hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-500/30 transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 text-lg"><i class="fa-solid fa-arrow-right-to-bracket"></i> Access Dashboard</button>
+                </form>
+                <div class="mt-8 pt-6 border-t border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">Quick Access</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="quickLogin('admin')" class="p-3 rounded-xl bg-red-50 border border-red-100 hover:bg-red-100 transition-all text-left group flex items-center justify-between"><div><div class="text-xs font-bold text-brand-red">Quick Viva</div><div class="text-[10px] text-slate-500">(Admin Demo)</div></div><i class="fa-solid fa-circle-arrow-right text-brand-red opacity-50 group-hover:opacity-100"></i></button>
+                        <button onclick="quickLogin('student')" class="p-3 rounded-xl bg-blue-50 border border-blue-100 hover:bg-blue-100 transition-all text-left group flex items-center justify-between"><div><div class="text-xs font-bold text-brand-blue">Demo Access</div><div class="text-[10px] text-slate-500">(Student View)</div></div><i class="fa-solid fa-circle-arrow-right text-brand-blue opacity-50 group-hover:opacity-100"></i></button>
+                    </div>
+                </div>
+                <div class="mt-6 text-center"><p class="text-xs text-slate-400 flex items-center justify-center gap-2"><i class="fa-solid fa-shield-check text-green-500"></i> Secure & Encrypted Access <span class="mx-1">|</span> <i class="fa-solid fa-building-columns text-brand-blue"></i> REC Kannauj</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= MAIN APP SHELL ======================= -->
+    <div id="app-shell" class="hidden min-h-screen flex bg-slate-50">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white text-slate-600 transform -translate-x-full lg:translate-x-0 flex flex-col border-r border-slate-200 shadow-xl">
+            <div class="h-20 flex items-center px-6 border-b border-slate-100 bg-white">
+                <div class="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center text-white text-xl mr-3 shadow-lg shadow-red-500/20"><i class="fa-solid fa-hotel"></i></div>
+                <div><h1 class="font-extrabold text-brand-blue text-lg leading-none tracking-tight">Gulmohar HMS</h1><span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">REC Kannauj</span></div>
+            </div>
+            <div class="p-4 mx-4 mt-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                <div id="user-avatar" class="w-10 h-10 rounded-full bg-brand-blue text-white font-bold flex items-center justify-center text-sm ring-2 ring-white shadow-sm">W</div>
+                <div class="overflow-hidden"><p id="user-name" class="text-sm font-bold text-slate-800 truncate">Dr. R.K. Sharma</p><p id="user-role" class="text-[11px] text-brand-red font-semibold truncate">Chief Warden</p></div>
+            </div>
+            <nav id="sidebar-nav" class="flex-1 px-4 py-6 space-y-1 overflow-y-auto"></nav>
+            <div class="p-4 border-t border-slate-100 space-y-2 bg-slate-50/50">
+                <button onclick="logout()" class="w-full py-2.5 px-3 rounded-lg bg-brand-red/10 hover:bg-brand-red text-brand-red hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition-all"><i class="fa-solid fa-power-off"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+        <!-- Main Content -->
+        <div id="main-wrapper" class="flex-1 flex flex-col min-w-0 lg:ml-72 transition-all duration-300">
+            <!-- Header -->
+            <header class="h-20 bg-white border-b border-slate-200 sticky top-0 z-20 px-6 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors" title="Toggle Sidebar"><i class="fa-solid fa-bars text-xl"></i></button>
+                    <div><h2 id="page-title" class="text-xl font-extrabold text-brand-blue">Dashboard Overview</h2><p class="text-xs text-slate-500 font-medium hidden sm:block">Welcome back to Gulmohar Hostel Management</p></div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="loadData().then(renderPage).then(()=>showToast('Data refreshed','info'))" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200 transition-colors" title="Refresh from Database"><i class="fa-solid fa-rotate"></i></button>
+                    <button onclick="toggleChat()" class="w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-lg shadow-blue-500/20 relative"><i class="fa-solid fa-robot text-lg"></i><span class="absolute top-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span></button>
+                </div>
+            </header>
+            <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 animate-fade-in"></main>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="chat-window" class="hidden mb-4 w-[90vw] sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[600px] animate-slide-up origin-bottom-right">
+            <div class="bg-brand-blue p-4 flex items-center justify-between border-b border-blue-800">
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-white"><i class="fa-solid fa-sparkles"></i></div><div><h3 class="font-bold text-white text-sm">Gulmohar AI Assistant</h3><p class="text-[10px] text-blue-200">Online</p></div></div>
+                <button onclick="toggleChat()" class="text-blue-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-slate-50 space-y-3 min-h-[300px]">
+                <div class="flex gap-3"><div class="w-7 h-7 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center text-xs shrink-0 mt-1"><i class="fa-solid fa-robot"></i></div><div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none text-sm text-slate-700 shadow-sm max-w-[85%]">Namaste! Ask me about rooms, fees, or mess menu.</div></div>
+            </div>
+            <div class="p-3 bg-white border-t border-slate-100">
+                <form onsubmit="handleChatSubmit(event)" class="relative">
+                    <input type="text" id="chat-input" placeholder="Ask anything..." class="w-full pl-4 pr-10 py-3 bg-slate-100 border-transparent focus:bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 rounded-xl text-sm outline-none transition-all">
+                    <button type="submit" class="absolute right-2 top-2 w-8 h-8 bg-brand-red hover:bg-red-700 text-white rounded-lg flex items-center justify-center transition-colors"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                </form>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-brand-red text-white shadow-xl shadow-red-500/30 flex items-center justify-center text-xl hover:scale-105 active:scale-95 transition-all border-4 border-white"><i class="fa-solid fa-comment-dots"></i></button>
+    </div>
+
+    <!-- Modals -->
+    <!-- 1. Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-bold text-lg text-brand-blue">Pay Hostel Fees</h3>
+                <button onclick="closeModal('payment-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6">
+                <p class="text-sm text-slate-500 mb-4">Enter amount to pay towards your outstanding balance.</p>
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Amount (₹)</label>
+                    <input type="number" id="pay-amount" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-lg font-bold outline-none focus:border-brand-blue" placeholder="0.00">
+                </div>
+                <button onclick="processPayment()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition shadow-lg shadow-emerald-500/20">Pay Now Securely</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Print Modal -->
+    <div id="print-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between no-print">
+                <h3 class="font-bold text-lg text-brand-blue">Document Preview</h3>
+                <div class="flex gap-2"><button onclick="window.print()" class="px-4 py-2 bg-brand-red hover:bg-red-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-2"><i class="fa-solid fa-print"></i> Print</button><button onclick="closeModal('print-modal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">Close</button></div>
+            </div>
+            <div id="print-area" class="flex-1 overflow-auto p-8 bg-white"></div>
+        </div>
+    </div>
+
+    <!-- 3. Student Form Modal (Add/Edit) -->
+    <div id="student-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 id="student-modal-title" class="font-bold text-lg text-brand-blue">Add New Student</h3>
+                <button onclick="closeModal('student-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveStudent(event)" class="space-y-4">
+                    <input type="hidden" id="stu-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name</label><input type="text" id="stu-name" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Roll Number</label><input type="text" id="stu-roll" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Branch</label><input type="text" id="stu-branch" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Year</label><select id="stu-year" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Room No</label><select id="stu-room" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></select></div>
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Phone</label><input type="text" id="stu-phone" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    </div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Total Fee (₹)</label><input type="number" id="stu-fee" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <p id="stu-pass-hint" class="text-xs text-slate-400"><i class="fa-solid fa-circle-info mr-1"></i> Naye student ka default password <b>student123</b> hoga.</p>
+                    <button type="submit" class="w-full py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-800 transition shadow-lg shadow-blue-500/20">Save Student</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Mess Menu Modal -->
+    <div id="mess-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-bold text-lg text-brand-blue">Update Mess Menu</h3>
+                <button onclick="closeModal('mess-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveMessMenu(event)" class="space-y-4">
+                    <input type="hidden" id="mess-day-hidden">
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Day</label><input type="text" id="mess-day" readonly class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm font-bold text-slate-700"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Breakfast</label><input type="text" id="mess-b" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Lunch</label><input type="text" id="mess-l" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Dinner</label><input type="text" id="mess-d" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <button type="submit" class="w-full py-3 bg-brand-red text-white font-bold rounded-xl hover:bg-red-700 transition shadow-lg shadow-red-500/20">Update Menu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Notice Modal -->
+    <div id="notice-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-bold text-lg text-brand-blue">Post New Notice</h3>
+                <button onclick="closeModal('notice-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveNotice(event)" class="space-y-4">
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Title</label><input type="text" id="notice-title" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Priority</label><select id="notice-priority" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"><option>Normal</option><option>Important</option><option>Urgent</option></select></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Content</label><textarea id="notice-content" rows="4" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue resize-none"></textarea></div>
+                    <button type="submit" class="w-full py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-800 transition shadow-lg shadow-blue-500/20">Publish Notice</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Student Detail Modal (History View) -->
+    <div id="detail-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 id="detail-modal-name" class="font-bold text-lg text-brand-blue">Student Details</h3>
+                <button onclick="closeModal('detail-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="detail-modal-content" class="flex-1 overflow-auto p-6 bg-slate-50 space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- 7. Gate Pass Modal (SINGLE ONLY) -->
+    <div id="gatepass-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between no-print">
+                <h3 class="font-bold text-lg text-brand-blue">Gate Pass Preview</h3>
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="px-4 py-2 bg-brand-red hover:bg-red-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-2"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+                    <button onclick="closeModal('gatepass-modal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">Close</button>
+                </div>
+            </div>
+            <div id="gatepass-area" class="flex-1 overflow-auto p-8 bg-slate-100"></div>
+        </div>
+    </div>
+
+    <!-- 8. Change Password Modal -->
+    <div id="password-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-bold text-lg text-brand-blue">Change Password</h3>
+                <button onclick="closeModal('password-modal')" class="text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="changePassword(event)" class="space-y-4">
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Purana Password</label><input type="password" id="pw-old" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Naya Password (min 6)</label><input type="password" id="pw-new" required minlength="6" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue"></div>
+                    <button type="submit" class="w-full py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-800 transition shadow-lg shadow-blue-500/20">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /* =========================================================
+       DATA LAYER — ab MySQL se aata hai (localStorage nahi)
+       ========================================================= */
+    let db = { students: [], rooms: [], complaints: [], leaves: [], notices: [], mess: [], payments: [] };
+    let user = { role: 'admin', name: 'Dr. R.K. Sharma', roll: null };
+    let currentTab = 'dashboard';
+    let isSidebarOpen = true;
+    let currentLoginRole = 'admin';
+    let studentSearch = '';
+
+    async function api(url, method = 'GET', body = null) {
+        const opts = { method, headers: { 'Content-Type': 'application/json' } };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        return { ok: res.ok, status: res.status, data };
+    }
+
+    // DB fields ko UI fields mein map karna
+    async function loadData() {
+        try {
+            const [st, rm, cp, lv, ms, nt, py] = await Promise.all([
+                api('/api/students'), api('/api/rooms'), api('/api/complaints'),
+                api('/api/leaves'), api('/api/mess'), api('/api/notices'), api('/api/payments')
+            ]);
+
+            db.students = (st.data || []).map(s => ({
+                id: s.id, rollNo: s.roll_no, name: s.name, branch: s.branch, year: s.year,
+                roomNo: s.room_no || 'Unassigned', phone: s.phone,
+                feeTotal: s.fee_total || 0, feePaid: s.fee_paid || 0, status: 'Active'
+            }));
+
+            db.rooms = (rm.data || []).map(r => ({
+                roomNo: r.room_no, floor: r.floor, type: r.type, cap: r.capacity || 3
+            }));
+
+            db.complaints = (cp.data || []).map(c => ({
+                id: c.id, roll: c.student_roll, name: c.name, room: c.room_no,
+                cat: c.category, desc: c.description, date: c.date, status: c.status
+            }));
+
+            db.leaves = (lv.data || []).map(l => ({
+                id: l.id, roll: l.student_roll, name: l.name,
+                from: l.from || l.from_date, to: l.to || l.to_date,
+                reason: l.reason, status: l.status, appliedOn: l.appliedOn || l.applied_on
+            }));
+
+            const order = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+            db.mess = (ms.data || []).map(m => ({
+                day: m.day, b: m.breakfast, l: m.lunch, d: m.dinner
+            })).sort((a, b) => order.indexOf(a.day) - order.indexOf(b.day));
+
+            db.notices = (nt.data || []).map(n => ({
+                id: n.id, title: n.title, content: n.content, priority: n.priority, date: n.date
+            }));
+
+            db.payments = (py.data || []).map(p => ({
+                id: p.id, roll: p.student_roll, amount: p.amount, date: p.date, mode: p.mode
+            }));
+        } catch (err) {
+            showToast('Database se data load nahi hua', 'error');
+        }
+    }
+
+    /* ================= AUTH ================= */
+    function selectLoginRole(role) {
+        currentLoginRole = role;
+        const isAdmin = role === 'admin';
+        document.getElementById('tab-admin').className = isAdmin ? 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-brand-red text-white shadow-md flex items-center justify-center gap-2' : 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 hover:text-brand-blue flex items-center justify-center gap-2';
+        document.getElementById('tab-student').className = !isAdmin ? 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-brand-blue text-white shadow-md flex items-center justify-center gap-2' : 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 hover:text-brand-red flex items-center justify-center gap-2';
+        document.getElementById('login-user').value = isAdmin ? 'warden@reckannauj.ac.in' : '';
+        document.getElementById('login-user').placeholder = isAdmin ? 'Admin Email Address' : 'AKTU Roll Number';
+        document.getElementById('login-pass').value = isAdmin ? 'admin123' : '';
+    }
+
+    function togglePassVisibility() {
+        const inp = document.getElementById('login-pass');
+        const eye = document.getElementById('pass-eye');
+        if (inp.type === 'password') { inp.type = 'text'; eye.className = 'fa-regular fa-eye'; }
+        else { inp.type = 'password'; eye.className = 'fa-regular fa-eye-slash'; }
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const identifier = document.getElementById('login-user').value.trim();
+        const password = document.getElementById('login-pass').value.trim();
+        const btn = document.getElementById('login-btn');
+
+        if (!identifier || !password) { showToast('Roll number aur password bharein', 'error'); return; }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+        const res = await api('/api/login', 'POST', { identifier, password, role: currentLoginRole });
+
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Access Dashboard';
+
+        if (!res.ok || !res.data.success) {
+            showToast(res.data.error || 'Login fail hua', 'error');
+            return;
+        }
+
+        await loadData();
+        initApp(res.data.role, res.data.name, res.data.roll);
+        showToast(`Welcome, ${res.data.name}!`);
+    }
+
+    async function quickLogin(role) {
+        selectLoginRole(role);
+        if (role === 'student') {
+            if (db.students.length === 0) await loadData();
+            document.getElementById('login-user').value = db.students[0]?.rollNo || '';
+            document.getElementById('login-pass').value = 'student123';
+        }
+        await handleLogin(new Event('submit'));
+    }
+
+    function initApp(role, name, roll) {
+        user = { role, name, roll };
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('user-name').innerText = name;
+        document.getElementById('user-role').innerText = role === 'admin' ? 'Chief Warden' : 'B.Tech Student';
+        document.getElementById('user-role').className = role === 'admin' ? 'text-[11px] text-brand-red font-semibold truncate' : 'text-[11px] text-brand-blue font-semibold truncate';
+        document.getElementById('user-avatar').innerText = name.charAt(0);
+        document.getElementById('user-avatar').className = role === 'admin' ? 'w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center text-sm ring-2 ring-white shadow-sm' : 'w-10 h-10 rounded-full bg-brand-blue text-white font-bold flex items-center justify-center text-sm ring-2 ring-white shadow-sm';
+        isSidebarOpen = true; updateSidebarUI();
+        currentTab = role === 'admin' ? 'dashboard' : 'my-profile';
+        renderNav(); renderPage();
+    }
+
+    function logout() {
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('login-pass').value = currentLoginRole === 'admin' ? 'admin123' : '';
+        user = { role: 'admin', name: '', roll: null };
+    }
+
+    /* ================= SIDEBAR ================= */
+    function toggleSidebar() {
+        const sb = document.getElementById('sidebar'); const ov = document.getElementById('sidebar-overlay');
+        if (window.innerWidth < 1024) {
+            if (sb.classList.contains('-translate-x-full')) { sb.classList.remove('-translate-x-full'); ov.classList.remove('hidden'); }
+            else { sb.classList.add('-translate-x-full'); ov.classList.add('hidden'); }
+        } else { isSidebarOpen = !isSidebarOpen; updateSidebarUI(); }
+    }
+    function updateSidebarUI() {
+        const sb = document.getElementById('sidebar'); const wrapper = document.getElementById('main-wrapper');
+        if (window.innerWidth >= 1024) {
+            if (isSidebarOpen) { sb.classList.remove('-translate-x-full'); sb.classList.add('lg:translate-x-0'); wrapper.classList.remove('lg:ml-0'); wrapper.classList.add('lg:ml-72'); }
+            else { sb.classList.add('-translate-x-full'); sb.classList.remove('lg:translate-x-0'); wrapper.classList.add('lg:ml-0'); wrapper.classList.remove('lg:ml-72'); }
+        }
+    }
+    window.addEventListener('resize', () => {
+        const sb = document.getElementById('sidebar'); const wrapper = document.getElementById('main-wrapper');
+        if (window.innerWidth >= 1024) {
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            if (isSidebarOpen) { sb.classList.remove('-translate-x-full'); wrapper.classList.add('lg:ml-72'); }
+            else { sb.classList.add('-translate-x-full'); wrapper.classList.remove('lg:ml-72'); }
+        } else { sb.classList.add('-translate-x-full'); wrapper.classList.remove('lg:ml-72'); }
+    });
+
+    /* ================= NAVIGATION ================= */
+    const ADMIN_NAV = [ { id: 'dashboard', icon: 'fa-chart-pie', label: 'Overview' }, { id: 'students', icon: 'fa-users', label: 'Students' }, { id: 'rooms', icon: 'fa-bed', label: 'Room Allocation' }, { id: 'complaints', icon: 'fa-wrench', label: 'Complaints' }, { id: 'fees', icon: 'fa-indian-rupee-sign', label: 'Fee Ledger' }, { id: 'leaves', icon: 'fa-calendar-check', label: 'Gate Pass' }, { id: 'mess', icon: 'fa-utensils', label: 'Mess Menu' }, { id: 'notices', icon: 'fa-bullhorn', label: 'Notices' } ];
+    const STUDENT_NAV = [ { id: 'my-profile', icon: 'fa-id-card', label: 'My Profile' }, { id: 'my-fees', icon: 'fa-receipt', label: 'Fee Status' }, { id: 'my-complaints', icon: 'fa-wrench', label: 'Raise Complaint' }, { id: 'my-leaves', icon: 'fa-calendar-plus', label: 'Apply Leave' }, { id: 'mess', icon: 'fa-utensils', label: 'Mess Menu' }, { id: 'notices', icon: 'fa-bullhorn', label: 'Notice Board' } ];
+
+    function renderNav() {
+        const nav = document.getElementById('sidebar-nav'); const items = user.role === 'admin' ? ADMIN_NAV : STUDENT_NAV;
+        nav.innerHTML = items.map(item => `<button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${currentTab === item.id ? 'bg-brand-blue/5 text-brand-blue border-l-4 border-brand-red' : 'text-slate-500 hover:bg-slate-50 hover:text-brand-blue'}"><i class="fa-solid ${item.icon} w-5 text-center ${currentTab === item.id ? 'text-brand-red' : 'text-slate-400'}"></i>${item.label}</button>`).join('');
+    }
+    function navigate(tab) { currentTab = tab; renderNav(); renderPage(); if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) toggleSidebar(); }
+    function renderPage() {
+        const main = document.getElementById('main-content'); const title = document.getElementById('page-title');
+        const allNav = [...ADMIN_NAV, ...STUDENT_NAV]; title.innerText = allNav.find(n => n.id === currentTab)?.label || 'Dashboard';
+        switch (currentTab) {
+            case 'dashboard': main.innerHTML = viewDashboard(); break; case 'students': main.innerHTML = viewStudents(); break;
+            case 'rooms': main.innerHTML = viewRooms(); break; case 'complaints': main.innerHTML = viewComplaints(); break;
+            case 'fees': main.innerHTML = viewFees(); break; case 'leaves': main.innerHTML = viewLeaves(); break;
+            case 'mess': main.innerHTML = viewMess(); break; case 'notices': main.innerHTML = viewNotices(); break;
+            case 'my-profile': main.innerHTML = viewMyProfile(); break; case 'my-fees': main.innerHTML = viewMyFees(); break;
+            case 'my-complaints': main.innerHTML = viewMyComplaints(); break; case 'my-leaves': main.innerHTML = viewMyLeaves(); break;
+        }
+    }
+
+    /* ================= VIEWS ================= */
+
+    // 1. DASHBOARD
+    function viewDashboard() {
+        const totalStudents = db.students.length;
+        const totalRooms = db.rooms.length;
+        const totalBeds = db.rooms.reduce((a, b) => a + b.cap, 0);
+        const occupiedBeds = db.students.filter(s => s.roomNo && s.roomNo !== 'Unassigned').length;
+        const availableBeds = Math.max(totalBeds - occupiedBeds, 0);
+        const occupiedRoomNos = new Set(db.students.filter(s => s.roomNo && s.roomNo !== 'Unassigned').map(s => s.roomNo)).size;
+        const availableRooms = Math.max(totalRooms - occupiedRoomNos, 0);
+        const pendingFees = db.students.reduce((acc, s) => acc + (s.feeTotal - s.feePaid), 0);
+        const totalComplaints = db.complaints.length;
+        const pendingComplaints = db.complaints.filter(c => c.status !== 'Resolved').length;
+        const leaveRequests = db.leaves.filter(l => l.status === 'Pending').length;
+        const newNotices = db.notices.length;
+        const latest = db.notices[0];
+
+        return `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${statCard('Total Students', totalStudents, 'fa-user-graduate', 'blue')}
+                ${statCard('Total Rooms', totalRooms, 'fa-door-open', 'indigo')}
+                ${statCard('Total Beds', totalBeds, 'fa-bed', 'purple')}
+                ${statCard('Available Beds', availableBeds, 'fa-bed-pulse', 'emerald')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-2">
+                ${statCard('Occupied Beds', occupiedBeds, 'fa-user-check', 'amber')}
+                ${statCard('Available Rooms', availableRooms, 'fa-house-chimney', 'teal')}
+                ${statCard('Pending Fees', `₹${(pendingFees/1000).toFixed(1)}k`, 'fa-money-bill-wave', 'red')}
+                ${statCard('Total Complaints', totalComplaints, 'fa-wrench', 'slate')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-2">
+                ${statCard('Pending Complaints', pendingComplaints, 'fa-triangle-exclamation', 'orange')}
+                ${statCard('Leave Requests', leaveRequests, 'fa-calendar-check', 'cyan')}
+                ${statCard('New Notices', newNotices, 'fa-bullhorn', 'pink')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex justify-between items-center mb-6"><h3 class="font-bold text-lg text-brand-blue">Recent Activity</h3></div>
+                    <div class="space-y-4">${db.complaints.length ? db.complaints.slice(0,3).map(c => `<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100"><div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-brand-red"><i class="fa-solid fa-wrench"></i></div><div class="flex-1"><p class="text-sm font-bold text-slate-900">${c.name} reported ${c.cat} issue</p><p class="text-xs text-slate-500">Room ${c.room} • ${c.date}</p></div><span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase ${getStatusColor(c.status)}">${c.status}</span></div>`).join('') : '<p class="text-sm text-slate-400 text-center py-6">Koi activity nahi</p>'}</div>
+                </div>
+                <div class="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl p-6 text-white shadow-lg">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-bullhorn text-red-400"></i> Latest Notice</h3>
+                    ${latest ? `<div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/10">
+                        <span class="text-[10px] font-bold bg-brand-red px-2 py-0.5 rounded text-white uppercase mb-2 inline-block">${latest.priority}</span>
+                        <h4 class="font-bold text-base mb-1">${latest.title}</h4>
+                        <p class="text-sm text-blue-100 leading-relaxed">${latest.content}</p>
+                    </div>` : '<p class="text-sm text-blue-200">Koi notice nahi hai</p>'}
+                </div>
+            </div>
+        `;
+    }
+    function statCard(label, val, icon, color) {
+        const colors = {
+            blue: 'bg-blue-50 text-brand-blue', amber: 'bg-amber-50 text-amber-600', emerald: 'bg-emerald-50 text-emerald-600', red: 'bg-red-50 text-brand-red',
+            indigo: 'bg-indigo-50 text-indigo-600', purple: 'bg-purple-50 text-purple-600', teal: 'bg-teal-50 text-teal-600', slate: 'bg-slate-100 text-slate-600',
+            orange: 'bg-orange-50 text-orange-600', cyan: 'bg-cyan-50 text-cyan-600', pink: 'bg-pink-50 text-pink-600'
+        };
+        return `<div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow cursor-pointer" onclick="handleStatClick('${label}')"><div><p class="text-xs font-bold text-slate-500 uppercase tracking-wide">${label}</p><h3 class="text-2xl font-extrabold text-slate-900 mt-1">${val}</h3></div><div class="w-12 h-12 rounded-xl ${colors[color]} flex items-center justify-center text-xl"><i class="fa-solid ${icon}"></i></div></div>`;
+    }
+    function handleStatClick(label) {
+        if (label.includes('Student')) navigate('students');
+        else if (label.includes('Room') || label.includes('Bed')) navigate('rooms');
+        else if (label.includes('Fee')) navigate('fees');
+        else if (label.includes('Complaint')) navigate('complaints');
+        else if (label.includes('Leave')) navigate('leaves');
+        else if (label.includes('Notice')) navigate('notices');
+    }
+
+    // 2. STUDENTS
+    function viewStudents() {
+        return `
+            <div class="flex justify-end mb-4">
+                <button onclick="openStudentModal()" class="px-4 py-2 bg-brand-blue text-white rounded-lg text-sm font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-500/20"><i class="fa-solid fa-plus mr-2"></i>Add New Student</button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <h3 class="font-bold text-lg text-brand-blue">Resident Directory</h3>
+                    <div class="relative"><i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-xs"></i><input type="text" value="${studentSearch}" oninput="filterStudents(this.value)" placeholder="Search student..." class="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm outline-none focus:border-brand-blue w-full sm:w-64"></div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-xs">
+                            <tr><th class="px-6 py-4">Student</th><th class="px-6 py-4">Roll No</th><th class="px-6 py-4">Room</th><th class="px-6 py-4">Contact</th><th class="px-6 py-4 text-right">Actions</th></tr>
+                        </thead>
+                        <tbody id="student-tbody" class="divide-y divide-slate-100">${studentRows()}</tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+    function studentRows() {
+        const q = studentSearch.toLowerCase();
+        const list = db.students.filter(s => !q || s.name.toLowerCase().includes(q) || s.rollNo.includes(q) || (s.roomNo || '').toLowerCase().includes(q));
+        if (!list.length) return `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400">Koi student nahi mila</td></tr>`;
+        return list.map(s => `
+            <tr class="hover:bg-slate-50/50 transition">
+                <td class="px-6 py-4 font-bold text-slate-900">${s.name} <span class="text-xs font-normal text-slate-500 block">${s.branch} • ${s.year}</span></td>
+                <td class="px-6 py-4 font-mono text-slate-600">${s.rollNo}</td>
+                <td class="px-6 py-4"><span class="px-2 py-1 bg-blue-50 text-brand-blue rounded text-xs font-bold">${s.roomNo}</span></td>
+                <td class="px-6 py-4 text-slate-600">${s.phone}</td>
+                <td class="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                    <button onclick="viewStudentDetails(${s.id})" class="text-brand-blue hover:text-blue-800 transition" title="View History"><i class="fa-solid fa-eye"></i></button>
+                    <button onclick="editStudent(${s.id})" class="text-amber-500 hover:text-amber-700 transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                    <button onclick="resetStudentPassword(${s.id})" class="text-slate-400 hover:text-brand-blue transition" title="Reset Password"><i class="fa-solid fa-key"></i></button>
+                    <button onclick="deleteStudent(${s.id})" class="text-red-500 hover:text-red-700 transition" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </td>
+            </tr>
+        `).join('');
+    }
+    function filterStudents(v) { studentSearch = v; document.getElementById('student-tbody').innerHTML = studentRows(); }
+
+    // 3. ROOM ALLOCATION
+    function viewRooms() {
+        return `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                ${db.rooms.map(r => {
+                    const occupants = db.students.filter(s => s.roomNo === r.roomNo);
+                    const full = occupants.length >= r.cap;
+                    return `
+                        <div class="bg-white p-5 rounded-2xl border ${full ? 'border-slate-200' : 'border-emerald-200 bg-emerald-50/30'} shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-bold">${r.roomNo.split('-')[0]}</div>
+                                <span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase ${full ? 'bg-red-100 text-brand-red' : 'bg-emerald-100 text-emerald-700'}">${full ? 'Full' : 'Vacant'} ${occupants.length}/${r.cap}</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-brand-blue">Room ${r.roomNo}</h4>
+                            <p class="text-xs text-slate-500 mb-4">${r.floor} Floor • ${r.type} Seater</p>
+                            <div class="space-y-2">
+                                ${Array.from({length: r.cap}).map((_, i) => {
+                                    const student = occupants[i];
+                                    return student
+                                        ? `<div class="text-xs font-medium text-slate-700 bg-white p-2 rounded border border-slate-100 flex justify-between items-center group-hover:border-brand-blue/30 transition">
+                                            <span class="truncate w-2/3">${student.name}</span>
+                                            <div class="flex gap-2">
+                                                <button onclick="viewStudentDetails(${student.id})" class="text-brand-blue hover:text-blue-800"><i class="fa-solid fa-eye"></i></button>
+                                                <button onclick="removeStudentFromRoom(${student.id})" class="text-red-400 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+                                            </div>
+                                           </div>`
+                                        : `<div class="text-xs text-slate-400 bg-slate-50 p-2 rounded border border-dashed border-slate-200 flex justify-between items-center">
+                                            <span>Empty Bed</span>
+                                            <button onclick="openStudentModalForRoom('${r.roomNo}')" class="text-brand-blue hover:text-blue-800 font-bold"><i class="fa-solid fa-plus"></i></button>
+                                           </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    }
+
+    // 4. COMPLAINTS
+    function viewComplaints() {
+        if (!db.complaints.length) return `<div class="bg-white p-10 rounded-2xl border border-dashed border-slate-300 text-center text-slate-400">Koi complaint nahi hai</div>`;
+        return `
+            <div class="space-y-4">
+                ${db.complaints.map(c => `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-brand-red flex items-center justify-center shrink-0"><i class="fa-solid fa-wrench"></i></div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h4 class="font-bold text-slate-900">${c.cat} Issue</h4>
+                                    <span class="text-[10px] font-mono text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded">#${c.id}</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2">${c.desc}</p>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                                    <span class="font-bold text-slate-700"><i class="fa-solid fa-user mr-1"></i>${c.name}</span>
+                                    <span><i class="fa-solid fa-bed mr-1"></i>Room ${c.room}</span>
+                                    <span><i class="fa-regular fa-calendar mr-1"></i>${c.date}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 self-end md:self-center">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusColor(c.status)}">${c.status}</span>
+                            <select onchange="updateStatus('complaints', ${c.id}, this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1 outline-none focus:border-brand-blue">
+                                <option ${c.status==='Pending'?'selected':''}>Pending</option>
+                                <option ${c.status==='In Progress'?'selected':''}>In Progress</option>
+                                <option ${c.status==='Resolved'?'selected':''}>Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    // 5. FEES
+    function viewFees() {
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-xs">
+                        <tr><th class="px-6 py-4">Student</th><th class="px-6 py-4">Total Fee</th><th class="px-6 py-4">Paid</th><th class="px-6 py-4">Due</th><th class="px-6 py-4">Last Payment</th><th class="px-6 py-4 text-right">Actions</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${db.students.map(s => {
+                            const due = s.feeTotal - s.feePaid;
+                            const lastPay = db.payments.filter(p => p.roll === s.rollNo).sort((a,b) => new Date(b.date) - new Date(a.date))[0];
+                            return `
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 font-bold text-slate-900">${s.name}<span class="text-xs font-normal text-slate-500 block">${s.rollNo}</span></td>
+                                    <td class="px-6 py-4">₹${s.feeTotal.toLocaleString()}</td>
+                                    <td class="px-6 py-4 text-emerald-600 font-bold">₹${s.feePaid.toLocaleString()}</td>
+                                    <td class="px-6 py-4 ${due > 0 ? 'text-brand-red font-bold' : 'text-slate-400'}">₹${due.toLocaleString()}</td>
+                                    <td class="px-6 py-4 text-xs text-slate-500">${lastPay ? `${lastPay.date}<br>₹${lastPay.amount} • ${lastPay.mode}` : 'Never'}</td>
+                                    <td class="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                                        <button onclick="viewStudentDetails(${s.id})" class="text-brand-blue hover:text-blue-800 text-xs font-bold border border-blue-100 px-2 py-1 rounded hover:bg-blue-50 transition">History</button>
+                                        <button onclick="printReceipt(${s.id})" class="text-slate-500 hover:text-brand-red text-xs font-bold border border-slate-200 px-2 py-1 rounded hover:bg-red-50 transition">Receipt</button>
+                                        ${due > 0 ? `<button onclick="adminPayFee(${s.id})" class="text-emerald-600 hover:text-emerald-800 text-xs font-bold border border-emerald-100 px-2 py-1 rounded hover:bg-emerald-50 transition">Mark Paid</button>` : ''}
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        `;
+    }
+
+    // 6. LEAVES (ADMIN VIEW)
+    function viewLeaves() {
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-xs">
+                        <tr><th class="px-6 py-4">Student</th><th class="px-6 py-4">From</th><th class="px-6 py-4">To</th><th class="px-6 py-4">Reason</th><th class="px-6 py-4">Applied On</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-right">Action</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${db.leaves.length ? db.leaves.map(l => `
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="px-6 py-4 font-bold text-slate-900">${l.name} <span class="text-xs font-normal text-slate-500 block">${l.roll}</span></td>
+                                <td class="px-6 py-4">${l.from}</td>
+                                <td class="px-6 py-4">${l.to}</td>
+                                <td class="px-6 py-4 text-slate-600 max-w-xs">${l.reason}</td>
+                                <td class="px-6 py-4 text-xs text-slate-500">${l.appliedOn || 'N/A'}</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 rounded-full text-xs font-bold ${getStatusColor(l.status)}">${l.status}</span></td>
+                                <td class="px-6 py-4 text-right">
+                                    <select onchange="updateStatus('leaves', ${l.id}, this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1 outline-none focus:border-brand-blue">
+                                        <option ${l.status==='Pending'?'selected':''}>Pending</option>
+                                        <option ${l.status==='Approved'?'selected':''}>Approved</option>
+                                        <option ${l.status==='Rejected'?'selected':''}>Rejected</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        `).join('') : '<tr><td colspan="7" class="px-6 py-8 text-center text-slate-400">Koi leave application nahi</td></tr>'}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        `;
+    }
+
+    // 7. MESS MENU
+    function viewMess() {
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                    <h3 class="font-bold text-lg text-brand-blue">Weekly Mess Menu</h3>
+                    ${user.role === 'admin' ? '<span class="text-xs text-slate-400">Click Edit to Update</span>' : ''}
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-red-50/50 text-brand-red font-bold uppercase text-xs">
+                            <tr><th class="px-6 py-4">Day</th><th class="px-6 py-4">Breakfast</th><th class="px-6 py-4">Lunch</th><th class="px-6 py-4">Dinner</th>${user.role === 'admin' ? '<th class="px-6 py-4 text-right">Action</th>' : ''}</tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${db.mess.map(m => `
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold text-slate-900">${m.day}</td>
+                                    <td class="px-6 py-4 text-slate-600">${m.b}</td>
+                                    <td class="px-6 py-4 text-slate-600">${m.l}</td>
+                                    <td class="px-6 py-4 text-slate-600">${m.d}</td>
+                                    ${user.role === 'admin' ? `<td class="px-6 py-4 text-right"><button onclick="editMessMenu('${m.day}')" class="text-brand-blue hover:text-blue-800 text-xs font-bold border border-blue-100 px-3 py-1 rounded hover:bg-blue-50 transition">Edit</button></td>` : ''}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+
+    // 8. NOTICES
+    function viewNotices() {
+        return `
+            <div class="flex justify-end mb-4">
+                ${user.role === 'admin' ? `<button onclick="openNoticeModal()" class="px-4 py-2 bg-brand-blue text-white rounded-lg text-sm font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-500/20"><i class="fa-solid fa-plus mr-2"></i>Post New Notice</button>` : ''}
+            </div>
+            <div class="grid gap-4">
+                ${db.notices.length ? db.notices.map(n => `
+                    <div class="bg-white p-6 rounded-2xl border-l-4 ${n.priority === 'Urgent' ? 'border-brand-red' : 'border-brand-blue'} border-y border-r border-slate-200 shadow-sm relative group">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-600">${n.priority}</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs text-slate-400 font-medium bg-slate-50 px-2 py-1 rounded border border-slate-100"><i class="fa-regular fa-calendar mr-1"></i> ${n.date}</span>
+                                ${user.role === 'admin' ? `<button onclick="deleteNotice(${n.id})" class="text-slate-300 hover:text-red-500 transition p-1 rounded hover:bg-red-50" title="Delete Notice"><i class="fa-solid fa-trash"></i></button>` : ''}
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg text-brand-blue mb-2">${n.title}</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">${n.content}</p>
+                    </div>
+                `).join('') : '<div class="bg-white p-10 rounded-2xl border border-dashed border-slate-300 text-center text-slate-400">Koi notice nahi hai</div>'}
+            </div>
+        `;
+    }
+
+    /* ================= STUDENT VIEWS ================= */
+    function getMyData() { return db.students.find(s => s.rollNo === user.roll) || db.students[0] || { name:'-', branch:'-', year:'-', rollNo:'-', roomNo:'-', phone:'-', feeTotal:0, feePaid:0 }; }
+
+    function viewMyProfile() {
+        const s = getMyData();
+        const myComp = db.complaints.filter(c => c.roll === s.rollNo).length;
+        const myLeave = db.leaves.filter(l => l.roll === s.rollNo).length;
+        const due = s.feeTotal - s.feePaid;
+        return `
+        <div class="bg-gradient-to-r from-brand-blue to-blue-900 rounded-3xl p-8 text-white shadow-xl mb-6">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                <div class="w-24 h-24 rounded-full bg-brand-red flex items-center justify-center text-4xl font-bold border-4 border-white/20">${s.name.charAt(0)}</div>
+                <div class="text-center md:text-left flex-1">
+                    <h2 class="text-3xl font-extrabold mb-1">${s.name}</h2>
+                    <p class="text-blue-200 font-medium mb-4">B.Tech ${s.branch} • ${s.year}</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                        <span class="px-3 py-1 bg-white/10 rounded-lg text-xs font-bold backdrop-blur-sm border border-white/10"><i class="fa-solid fa-id-card mr-2"></i>${s.rollNo}</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-lg text-xs font-bold backdrop-blur-sm border border-white/10"><i class="fa-solid fa-bed mr-2"></i>Room ${s.roomNo}</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-lg text-xs font-bold backdrop-blur-sm border border-white/10"><i class="fa-solid fa-phone mr-2"></i>${s.phone}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs font-bold text-slate-500 uppercase">Fee Due</p>
+                <p class="text-2xl font-extrabold mt-1 ${due>0?'text-brand-red':'text-emerald-600'}">₹${due.toLocaleString()}</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs font-bold text-slate-500 uppercase">My Complaints</p>
+                <p class="text-2xl font-extrabold mt-1 text-brand-blue">${myComp}</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs font-bold text-slate-500 uppercase">My Leaves</p>
+                <p class="text-2xl font-extrabold mt-1 text-brand-blue">${myLeave}</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-brand-blue mb-4">Quick Links</h3>
+                <div class="space-y-2">
+                    <button onclick="navigate('my-fees')" class="w-full text-left p-3 rounded-xl hover:bg-slate-50 text-sm font-medium text-slate-600 hover:text-brand-red transition flex items-center gap-3"><i class="fa-solid fa-receipt w-5"></i> View Fee Receipt</button>
+                    <button onclick="navigate('my-complaints')" class="w-full text-left p-3 rounded-xl hover:bg-slate-50 text-sm font-medium text-slate-600 hover:text-brand-red transition flex items-center gap-3"><i class="fa-solid fa-wrench w-5"></i> Raise / Track Complaint</button>
+                    <button onclick="navigate('my-leaves')" class="w-full text-left p-3 rounded-xl hover:bg-slate-50 text-sm font-medium text-slate-600 hover:text-brand-red transition flex items-center gap-3"><i class="fa-solid fa-calendar-plus w-5"></i> Apply / Track Leave</button>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-brand-blue mb-4">Account Security</h3>
+                <p class="text-sm text-slate-500 mb-4">Apna login password change karein. Default password <b>student123</b> hai.</p>
+                <button onclick="openPasswordModal()" class="w-full py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-800 transition flex items-center justify-center gap-2"><i class="fa-solid fa-key"></i> Change Password</button>
+            </div>
+        </div>`;
+    }
+
+    function viewMyFees() {
+        const s = getMyData(); const due = s.feeTotal - s.feePaid;
+        const myPayments = db.payments.filter(p => p.roll === s.rollNo).sort((a,b) => new Date(b.date) - new Date(a.date));
+        return `<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1 space-y-6"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="font-bold text-lg text-brand-blue mb-4">Fee Summary</h3>
+                <div class="space-y-3 mb-6">
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Total Fee</span> <span class="font-bold">₹${s.feeTotal.toLocaleString()}</span></div>
+                    <div class="flex justify-between text-sm"><span class="text-slate-500">Paid</span> <span class="font-bold text-emerald-600">₹${s.feePaid.toLocaleString()}</span></div>
+                    <div class="border-t border-slate-100 pt-3 flex justify-between items-center"><span class="text-sm font-bold text-slate-700">Due Balance</span><span class="text-xl font-extrabold ${due > 0 ? 'text-brand-red' : 'text-emerald-600'}">₹${due.toLocaleString()}</span></div>
+                </div>
+                ${due > 0 ? `<button onclick="openPaymentModal()" class="w-full py-3 bg-brand-red hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-500/20 transition flex items-center justify-center gap-2 mb-3"><i class="fa-solid fa-credit-card"></i> Pay Now</button>` : `<div class="w-full py-3 bg-emerald-50 text-emerald-700 font-bold rounded-xl text-center border border-emerald-100 mb-3"><i class="fa-solid fa-check-circle mr-2"></i> All Clear</div>`}
+                <button onclick="printReceipt(${s.id})" class="w-full py-2.5 border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition text-sm"><i class="fa-solid fa-print mr-2"></i>Download Receipt</button>
+            </div></div>
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between"><h3 class="font-bold text-lg text-brand-blue">Payment History</h3><span class="text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded">${myPayments.length} Transactions</span></div>
+                <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-xs"><tr><th class="px-6 py-4">Date</th><th class="px-6 py-4">Txn ID</th><th class="px-6 py-4">Mode</th><th class="px-6 py-4 text-right">Amount</th></tr></thead>
+                    <tbody class="divide-y divide-slate-100">${myPayments.length ? myPayments.map(p => `<tr class="hover:bg-slate-50 transition"><td class="px-6 py-4 text-slate-600">${p.date}</td><td class="px-6 py-4 font-mono text-xs text-slate-500">TXN-${p.id}</td><td class="px-6 py-4"><span class="px-2 py-1 bg-blue-50 text-brand-blue rounded text-xs font-bold">${p.mode}</span></td><td class="px-6 py-4 text-right font-bold text-emerald-600">₹${p.amount.toLocaleString()}</td></tr>`).join('') : `<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400">No payment history found.</td></tr>`}</tbody>
+                </table></div>
+            </div>
+        </div>`;
+    }
+
+    function viewMyComplaints() {
+        const s = getMyData();
+        const mine = db.complaints.filter(c => c.roll === s.rollNo).sort((a,b) => new Date(b.date) - new Date(a.date));
+        return `<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-24">
+                <h3 class="font-bold text-lg text-brand-blue mb-4">Register Complaint</h3>
+                <form onsubmit="addComplaint(event)" class="space-y-4">
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Category</label><select id="comp-cat" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-brand-blue"><option>Electrical</option><option>Plumbing</option><option>Wi-Fi</option><option>Cleaning</option><option>Maintenance</option><option>Others</option></select></div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Description</label><textarea id="comp-desc" rows="4" required placeholder="Describe the issue in detail..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-brand-blue resize-none"></textarea></div>
+                    <button type="submit" class="w-full py-3 bg-brand-red text-white font-bold rounded-xl hover:bg-red-700 transition shadow-lg shadow-red-500/20">Submit Request</button>
+                </form>
+            </div></div>
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between px-2"><h3 class="font-bold text-lg text-brand-blue">My Complaint History</h3><span class="text-xs font-bold text-slate-400">${mine.length} Total</span></div>
+                ${mine.length ? mine.map(c => `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-wrench"></i></div>
+                    <div><div class="flex items-center gap-2 mb-1"><h4 class="font-bold text-slate-900">${c.cat}</h4><span class="text-[10px] font-mono text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded">#${c.id}</span></div>
+                    <p class="text-sm text-slate-600 mb-2">${c.desc}</p><p class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i> ${c.date}</p></div></div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold self-end md:self-center ${getStatusColor(c.status)}">${c.status}</span>
+                </div>`).join('') : `<div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center text-slate-400"><i class="fa-solid fa-check-circle text-4xl mb-3 text-emerald-100"></i><p>No complaints registered yet.</p></div>`}
+            </div>
+        </div>`;
+    }
+
+    // UPDATED LEAVE VIEW WITH GATE PASS BUTTON
+    function viewMyLeaves() {
+        const s = getMyData();
+        const mine = db.leaves.filter(l => l.roll === s.rollNo).sort((a,b) => new Date(b.appliedOn || b.from) - new Date(a.appliedOn || a.from));
+        return `<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-24">
+                <h3 class="font-bold text-lg text-brand-blue mb-4">Apply for Gate Pass</h3>
+                <form onsubmit="addLeave(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">From</label><input type="date" id="lv-from" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-brand-blue"></div>
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">To</label><input type="date" id="lv-to" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-brand-blue"></div>
+                    </div>
+                    <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Reason</label><input type="text" id="lv-reason" required placeholder="e.g. Going home" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-brand-blue"></div>
+                    <button type="submit" class="w-full py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-800 transition shadow-lg shadow-blue-500/20">Request Approval</button>
+                </form>
+            </div></div>
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between px-2"><h3 class="font-bold text-lg text-brand-blue">Leave History</h3></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-xs"><tr><th class="px-6 py-4">Period</th><th class="px-6 py-4">Reason</th><th class="px-6 py-4">Applied On</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-right">Action</th></tr></thead>
+                    <tbody class="divide-y divide-slate-100">${mine.length ? mine.map(l => `<tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4"><div class="font-bold text-slate-900">${l.from}</div><div class="text-xs text-slate-400">to ${l.to}</div></td>
+                        <td class="px-6 py-4 text-slate-600">${l.reason}</td>
+                        <td class="px-6 py-4 text-slate-500 text-xs">${l.appliedOn || 'N/A'}</td>
+                        <td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusColor(l.status)}">${l.status}</span></td>
+                        <td class="px-6 py-4 text-right whitespace-nowrap">${l.status === 'Approved' ? `<button onclick="downloadGatePass(${l.id})" class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Gate Pass</button>` : `<span class="text-xs text-slate-400">—</span>`}</td>
+                    </tr>`).join('') : `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400">No leave applications found.</td></tr>`}</tbody>
+                </table></div></div>
+            </div>
+        </div>`;
+    }
+
+    async function downloadGatePass(id) {
+        const res = await api(`/api/gatepass/${id}`);
+        if (!res.ok) { showToast(res.data.error || 'Gate pass load nahi hua', 'error'); return; }
+        const g = res.data;
+        document.getElementById('gatepass-area').innerHTML = `
+            <div class="bg-white max-w-xl mx-auto p-8 border-2 border-brand-blue rounded-xl shadow-lg" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                <div class="text-center border-b-2 border-dashed border-slate-300 pb-4 mb-4">
+                    <h1 class="text-xl font-extrabold uppercase text-brand-blue tracking-wide">Rajkiya Engineering College, Kannauj</h1>
+                    <p class="text-xs text-slate-500 mt-1">Gulmohar Hostel — Official Gate Pass</p>
+                </div>
+
+                <div class="flex items-start gap-4 mb-5">
+                    <div class="w-20 h-24 border-2 border-slate-300 rounded flex items-center justify-center text-3xl font-bold text-brand-blue bg-slate-50 shrink-0">${g.name.charAt(0)}</div>
+                    <div class="flex-1 text-sm space-y-1.5">
+                        <div class="flex justify-between border-b border-slate-100 pb-1"><span class="text-slate-500">Name</span><span class="font-bold text-slate-900">${g.name}</span></div>
+                        <div class="flex justify-between border-b border-slate-100 pb-1"><span class="text-slate-500">Roll No</span><span class="font-mono font-bold">${g.roll}</span></div>
+                        <div class="flex justify-between border-b border-slate-100 pb-1"><span class="text-slate-500">Course</span><span class="font-bold">B.Tech ${g.branch} • ${g.year}</span></div>
+                        <div class="flex justify-between border-b border-slate-100 pb-1"><span class="text-slate-500">Room</span><span class="font-bold">${g.room}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Phone</span><span class="font-bold">${g.phone}</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-4">
+                    <div class="flex items-center gap-2 mb-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span class="font-bold text-emerald-700 text-sm uppercase tracking-wide">Approved — Out Pass Valid</span></div>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><p class="text-xs text-slate-500 uppercase font-bold">Leaving From</p><p class="font-bold text-slate-900 text-base">${g.from}</p></div>
+                        <div><p class="text-xs text-slate-500 uppercase font-bold">Returning By</p><p class="font-bold text-slate-900 text-base">${g.to}</p></div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-emerald-200"><p class="text-xs text-slate-500 uppercase font-bold">Reason</p><p class="text-slate-800">${g.reason}</p></div>
+                </div>
+
+                <div class="flex justify-between items-end text-xs text-slate-500 mt-6 pt-4 border-t border-dashed border-slate-300">
+                    <div>
+                        <p>Pass ID: <span class="font-mono font-bold text-slate-700">GP-${String(g.id).padStart(4,'0')}</span></p>
+                        <p>Issued: ${g.issuedOn}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="border-t border-slate-800 pt-1 px-6 font-bold text-slate-800">Warden Signature</div>
+                        <p class="mt-0.5">Gulmohar Hostel</p>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-center text-slate-400 mt-4">This is a computer-generated gate pass. Valid only with approved leave status. Present at main gate while exiting.</p>
+            </div>
+        `;
+        document.getElementById('gatepass-modal').classList.remove('hidden');
+    }
+
+    /* ================= ACTIONS (sab API par) ================= */
+
+    function openStudentModal(roomPreselect = null) {
+        document.getElementById('student-modal-title').innerText = 'Add New Student';
+        document.getElementById('stu-id').value = '';
+        document.getElementById('stu-name').value = '';
+        document.getElementById('stu-roll').value = '';
+        document.getElementById('stu-branch').value = '';
+        document.getElementById('stu-year').value = '1st Year';
+        document.getElementById('stu-phone').value = '';
+        document.getElementById('stu-fee').value = '42000';
+        document.getElementById('stu-pass-hint').classList.remove('hidden');
+        document.getElementById('stu-room').innerHTML = '<option value="Unassigned">Unassigned</option>' + db.rooms.map(r => `<option value="${r.roomNo}" ${r.roomNo === roomPreselect ? 'selected' : ''}>${r.roomNo}</option>`).join('');
+        document.getElementById('student-modal').classList.remove('hidden');
+    }
+    function openStudentModalForRoom(roomNo) { openStudentModal(roomNo); }
+
+    function editStudent(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        document.getElementById('student-modal-title').innerText = 'Edit Student';
+        document.getElementById('stu-id').value = s.id;
+        document.getElementById('stu-name').value = s.name;
+        document.getElementById('stu-roll').value = s.rollNo;
+        document.getElementById('stu-branch').value = s.branch;
+        document.getElementById('stu-year').value = s.year;
+        document.getElementById('stu-phone').value = s.phone;
+        document.getElementById('stu-fee').value = s.feeTotal;
+        document.getElementById('stu-pass-hint').classList.add('hidden');
+        document.getElementById('stu-room').innerHTML = '<option value="Unassigned">Unassigned</option>' + db.rooms.map(r => `<option value="${r.roomNo}" ${r.roomNo === s.roomNo ? 'selected' : ''}>${r.roomNo}</option>`).join('');
+        document.getElementById('student-modal').classList.remove('hidden');
+    }
+
+    async function saveStudent(e) {
+        e.preventDefault();
+        const id = document.getElementById('stu-id').value;
+        const payload = {
+            name: document.getElementById('stu-name').value.trim(),
+            rollNo: document.getElementById('stu-roll').value.trim(),
+            branch: document.getElementById('stu-branch').value.trim(),
+            year: document.getElementById('stu-year').value,
+            roomNo: document.getElementById('stu-room').value,
+            phone: document.getElementById('stu-phone').value.trim(),
+            feeTotal: parseInt(document.getElementById('stu-fee').value) || 0
+        };
+        const res = id ? await api(`/api/students/${id}`, 'PUT', payload) : await api('/api/students', 'POST', payload);
+        if (!res.ok) { showToast(res.data.error || 'Save fail hua', 'error'); return; }
+        closeModal('student-modal'); await loadData(); renderPage();
+        showToast(id ? 'Student Updated' : 'Student Added (password: student123)');
+    }
+
+    async function deleteStudent(id) {
+        if (!confirm('Are you sure you want to remove this student?')) return;
+        const res = await api(`/api/students/${id}`, 'DELETE');
+        if (!res.ok) { showToast('Delete fail hua', 'error'); return; }
+        await loadData(); renderPage(); showToast('Student Removed');
+    }
+
+    async function removeStudentFromRoom(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        const res = await api(`/api/students/${id}`, 'PUT', { ...s, roomNo: 'Unassigned' });
+        if (!res.ok) { showToast('Update fail hua', 'error'); return; }
+        await loadData(); renderPage(); showToast(`${s.name} removed from room`);
+    }
+
+    async function resetStudentPassword(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        const np = prompt(`${s.name} ka naya password (min 6 char):`, 'student123');
+        if (!np) return;
+        if (np.length < 6) { showToast('Password kam se kam 6 character ka ho', 'error'); return; }
+        const res = await api(`/api/reset-password/${id}`, 'POST', { newPassword: np });
+        if (!res.ok) { showToast('Reset fail hua', 'error'); return; }
+        showToast(`Password reset ho gaya: ${np}`);
+    }
+
+    function viewStudentDetails(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        const payments = db.payments.filter(p => p.roll === s.rollNo);
+        const complaints = db.complaints.filter(c => c.roll === s.rollNo);
+        const leaves = db.leaves.filter(l => l.roll === s.rollNo);
+        const due = s.feeTotal - s.feePaid;
+
+        document.getElementById('detail-modal-name').innerText = `${s.name} (${s.rollNo})`;
+        document.getElementById('detail-modal-content').innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase font-bold">Room</p><p class="text-lg font-bold text-brand-blue">${s.roomNo}</p></div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase font-bold">Total Paid</p><p class="text-lg font-bold text-emerald-600">₹${s.feePaid.toLocaleString()}</p></div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase font-bold">Fee Due</p><p class="text-lg font-bold ${due > 0 ? 'text-red-600' : 'text-emerald-600'}">₹${due.toLocaleString()}</p></div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase font-bold">Contact</p><p class="text-lg font-bold text-slate-700">${s.phone}</p></div>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 font-bold text-sm text-slate-700">Payment History (${payments.length})</div>
+                    <table class="w-full text-sm text-left"><tbody class="divide-y divide-slate-100">
+                        ${payments.length ? payments.map(p => `<tr><td class="px-4 py-2">${p.date}</td><td class="px-4 py-2 font-bold text-emerald-600">₹${p.amount.toLocaleString()}</td><td class="px-4 py-2 text-slate-500">${p.mode}</td></tr>`).join('') : '<tr><td class="px-4 py-3 text-slate-400 text-center">No payments found</td></tr>'}
+                    </tbody></table>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 font-bold text-sm text-slate-700">Complaints (${complaints.length})</div>
+                    <div class="divide-y divide-slate-100">
+                        ${complaints.length ? complaints.map(c => `<div class="px-4 py-3 flex justify-between items-center gap-3"><div><p class="font-bold text-sm">${c.cat}</p><p class="text-xs text-slate-500">${c.desc}</p><p class="text-xs text-slate-400 mt-1">${c.date}</p></div><span class="text-xs font-bold px-2 py-1 rounded whitespace-nowrap ${getStatusColor(c.status)}">${c.status}</span></div>`).join('') : '<div class="px-4 py-3 text-slate-400 text-center text-sm">No complaints</div>'}
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 font-bold text-sm text-slate-700">Leave History (${leaves.length})</div>
+                    <div class="divide-y divide-slate-100">
+                        ${leaves.length ? leaves.map(l => `<div class="px-4 py-3 flex justify-between items-center gap-3"><div><p class="font-bold text-sm">${l.from} to ${l.to}</p><p class="text-xs text-slate-500">${l.reason}</p></div><span class="text-xs font-bold px-2 py-1 rounded whitespace-nowrap ${getStatusColor(l.status)}">${l.status}</span></div>`).join('') : '<div class="px-4 py-3 text-slate-400 text-center text-sm">No leaves</div>'}
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function editMessMenu(day) {
+        const m = db.mess.find(x => x.day === day); if (!m) return;
+        document.getElementById('mess-day-hidden').value = m.day;
+        document.getElementById('mess-day').value = m.day;
+        document.getElementById('mess-b').value = m.b;
+        document.getElementById('mess-l').value = m.l;
+        document.getElementById('mess-d').value = m.d;
+        document.getElementById('mess-modal').classList.remove('hidden');
+    }
+    async function saveMessMenu(e) {
+        e.preventDefault();
+        const res = await api('/api/mess', 'PUT', {
+            day: document.getElementById('mess-day-hidden').value,
+            b: document.getElementById('mess-b').value,
+            l: document.getElementById('mess-l').value,
+            d: document.getElementById('mess-d').value
+        });
+        if (!res.ok) { showToast('Menu update fail', 'error'); return; }
+        closeModal('mess-modal'); await loadData(); renderPage(); showToast('Menu Updated');
+    }
+
+    function openNoticeModal() {
+        document.getElementById('notice-title').value = '';
+        document.getElementById('notice-content').value = '';
+        document.getElementById('notice-modal').classList.remove('hidden');
+    }
+    async function saveNotice(e) {
+        e.preventDefault();
+        const res = await api('/api/notices', 'POST', {
+            title: document.getElementById('notice-title').value,
+            content: document.getElementById('notice-content').value,
+            priority: document.getElementById('notice-priority').value
+        });
+        if (!res.ok) { showToast('Notice post fail', 'error'); return; }
+        closeModal('notice-modal'); await loadData(); renderPage(); showToast('Notice Posted');
+    }
+    async function deleteNotice(id) {
+        if (!confirm('Delete this notice?')) return;
+        const res = await api(`/api/notices/${id}`, 'DELETE');
+        if (!res.ok) { showToast('Delete fail', 'error'); return; }
+        await loadData(); renderPage(); showToast('Notice Deleted');
+    }
+
+    async function adminPayFee(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        const due = s.feeTotal - s.feePaid;
+        const amt = prompt(`Enter amount to pay for ${s.name} (Due: ₹${due}):`, due);
+        if (!amt) return;
+        const payAmt = parseInt(amt);
+        if (!payAmt || payAmt <= 0) { showToast('Valid amount daalein', 'error'); return; }
+        if (payAmt > due) { showToast('Amount due se zyada hai', 'error'); return; }
+        const res = await api('/api/pay', 'POST', { roll: s.rollNo, amount: payAmt });
+        if (!res.ok) { showToast('Payment fail', 'error'); return; }
+        await loadData(); renderPage(); showToast(`₹${payAmt} collected from ${s.name}`);
+    }
+
+    async function updateStatus(type, id, val) {
+        const res = await api(`/api/${type}/${id}`, 'PUT', { status: val });
+        if (!res.ok) { showToast('Status update fail', 'error'); return; }
+        await loadData(); renderPage(); showToast('Status updated');
+    }
+
+    async function addComplaint(e) {
+        e.preventDefault();
+        const s = getMyData();
+        const res = await api('/api/complaints', 'POST', {
+            roll: s.rollNo, cat: document.getElementById('comp-cat').value, desc: document.getElementById('comp-desc').value
+        });
+        if (!res.ok) { showToast('Complaint submit fail', 'error'); return; }
+        await loadData(); renderPage(); showToast('Complaint Registered');
+    }
+
+    async function addLeave(e) {
+        e.preventDefault();
+        const s = getMyData();
+        const from = document.getElementById('lv-from').value;
+        const to = document.getElementById('lv-to').value;
+        if (new Date(to) < new Date(from)) { showToast('To date, From se pehle nahi ho sakti', 'error'); return; }
+        const res = await api('/api/leaves', 'POST', {
+            roll: s.rollNo, from, to, reason: document.getElementById('lv-reason').value
+        });
+        if (!res.ok) { showToast('Leave apply fail', 'error'); return; }
+        await loadData(); renderPage(); showToast('Leave Application Sent');
+    }
+
+    function openPaymentModal() { document.getElementById('pay-amount').value = ''; document.getElementById('payment-modal').classList.remove('hidden'); }
+    async function processPayment() {
+        const amount = parseInt(document.getElementById('pay-amount').value);
+        const s = getMyData(); const due = s.feeTotal - s.feePaid;
+        if (!amount || amount <= 0) { showToast('Please enter a valid amount', 'error'); return; }
+        if (amount > due) { showToast('Amount exceeds due balance', 'error'); return; }
+        const res = await api('/api/pay', 'POST', { roll: s.rollNo, amount });
+        if (!res.ok) { showToast('Payment fail', 'error'); return; }
+        closeModal('payment-modal'); await loadData(); renderPage(); showToast(`Payment of ₹${amount} Successful!`);
+    }
+
+    function openPasswordModal() {
+        document.getElementById('pw-old').value = '';
+        document.getElementById('pw-new').value = '';
+        document.getElementById('password-modal').classList.remove('hidden');
+    }
+    async function changePassword(e) {
+        e.preventDefault();
+        const res = await api('/api/change-password', 'POST', {
+            roll: user.roll,
+            oldPassword: document.getElementById('pw-old').value,
+            newPassword: document.getElementById('pw-new').value
+        });
+        if (!res.ok) { showToast(res.data.error || 'Password change fail', 'error'); return; }
+        closeModal('password-modal'); showToast('Password change ho gaya');
+    }
+
+    function printReceipt(id) {
+        const s = db.students.find(x => x.id === id); if (!s) return;
+        const pays = db.payments.filter(p => p.roll === s.rollNo);
+        const html = `<div class="text-center border-b-2 border-brand-blue pb-6 mb-6"><h1 class="text-2xl font-extrabold uppercase text-brand-blue">Rajkiya Engineering College</h1><p class="text-sm text-slate-600">Kannauj, Uttar Pradesh (AKTU)</p><h2 class="text-lg font-bold mt-4 uppercase tracking-widest text-brand-red">Hostel Fee Receipt</h2></div>
+        <div class="grid grid-cols-2 gap-4 text-sm mb-8"><div><strong>Name:</strong> ${s.name}</div><div class="text-right"><strong>Date:</strong> ${new Date().toLocaleDateString()}</div><div><strong>Roll No:</strong> ${s.rollNo}</div><div class="text-right"><strong>Room:</strong> ${s.roomNo}</div></div>
+        <table class="w-full border border-slate-300 text-sm mb-6"><tr class="bg-slate-100"><th class="border border-slate-300 p-2 text-left">Description</th><th class="border border-slate-300 p-2 text-right">Amount</th></tr>
+        <tr><td class="border border-slate-300 p-2">Annual Hostel Rent</td><td class="border border-slate-300 p-2 text-right">₹14,000</td></tr>
+        <tr><td class="border border-slate-300 p-2">Mess Charges</td><td class="border border-slate-300 p-2 text-right">₹28,000</td></tr>
+        <tr class="font-bold"><td class="border border-slate-300 p-2">Total Fee</td><td class="border border-slate-300 p-2 text-right">₹${s.feeTotal.toLocaleString()}</td></tr>
+        <tr class="font-bold text-emerald-700"><td class="border border-slate-300 p-2">Total Paid</td><td class="border border-slate-300 p-2 text-right">₹${s.feePaid.toLocaleString()}</td></tr>
+        <tr class="font-bold text-red-700"><td class="border border-slate-300 p-2">Balance Due</td><td class="border border-slate-300 p-2 text-right">₹${(s.feeTotal - s.feePaid).toLocaleString()}</td></tr></table>
+        ${pays.length ? `<h3 class="font-bold text-sm mb-2 text-brand-blue">Payment Transactions</h3><table class="w-full border border-slate-300 text-xs mb-8"><tr class="bg-slate-100"><th class="border border-slate-300 p-2 text-left">Date</th><th class="border border-slate-300 p-2 text-left">Mode</th><th class="border border-slate-300 p-2 text-right">Amount</th></tr>${pays.map(p=>`<tr><td class="border border-slate-300 p-2">${p.date}</td><td class="border border-slate-300 p-2">${p.mode}</td><td class="border border-slate-300 p-2 text-right">₹${p.amount.toLocaleString()}</td></tr>`).join('')}</table>` : ''}
+        <div class="flex justify-between items-end mt-12"><div class="text-xs text-slate-500">Computer Generated Document</div><div class="text-center border-t border-brand-blue pt-2 w-48 text-xs font-bold text-brand-blue">Warden Signature</div></div>`;
+        document.getElementById('print-area').innerHTML = html;
+        document.getElementById('print-modal').classList.remove('hidden');
+    }
+
+    /* ================= UTILS ================= */
+    function getStatusColor(s) { if (s === 'Resolved' || s === 'Approved') return 'bg-emerald-100 text-emerald-700'; if (s === 'Pending') return 'bg-amber-100 text-amber-700'; if (s === 'Rejected') return 'bg-red-100 text-brand-red'; return 'bg-blue-100 text-brand-blue'; }
+    function showToast(msg, type = 'success') { const t = document.createElement('div'); t.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-bold text-white flex items-center gap-2 animate-slide-up ${type === 'info' ? 'bg-brand-blue' : (type === 'error' ? 'bg-red-600' : 'bg-emerald-600')}`; t.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${msg}`; document.getElementById('toast-container').appendChild(t); setTimeout(() => t.remove(), 3500); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // Chatbot
+       // Chatbot
+    function toggleChat() { document.getElementById('chat-window').classList.toggle('hidden'); }
+    
+    async function handleChatSubmit(e) { 
+        e.preventDefault(); 
+        const inp = document.getElementById('chat-input'); 
+        const q = inp.value.trim(); 
+        if (!q) return; 
+        
+        appendMsg('user', q); 
+        inp.value = ''; 
+        
+        // Loading state dikhayein
+        appendMsg('bot', '<i class="fa-solid fa-spinner fa-spin"></i> Soch raha hoon...');
+        
+        const answer = await getBotAnswer(q);
+        
+        // Loading message hata kar asli answer dikhayein
+        const msgs = document.getElementById('chat-messages');
+        msgs.lastElementChild.remove(); 
+        appendMsg('bot', answer); 
+    }
+
+    function appendMsg(sender, text) { 
+        const box = document.getElementById('chat-messages'); 
+        const div = document.createElement('div'); 
+        div.className = sender === 'user' ? 'flex justify-end' : 'flex gap-3'; 
+        div.innerHTML = sender === 'user' 
+            ? `<div class="bg-brand-blue text-white px-4 py-2 rounded-2xl rounded-tr-none text-sm max-w-[80%]">${text}</div>` 
+            : `<div class="w-7 h-7 rounded-full bg-red-100 text-brand-red flex items-center justify-center text-xs shrink-0 mt-1"><i class="fa-solid fa-robot"></i></div><div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none text-sm text-slate-700 max-w-[80%] shadow-sm">${text}</div>`; 
+        box.appendChild(div); 
+        box.scrollTop = box.scrollHeight; 
+    }
+
+    async function getBotAnswer(q) {
+        // Pehle fast local answers check karein (taaki server load na badhe)
+        q = q.toLowerCase();
+        
+        // Room vacancy check
+        if (q.includes('room') || q.includes('vacant') || q.includes('bed')) {
+            const totalBeds = db.rooms.reduce((a,b)=>a+b.cap,0);
+            const occ = db.students.filter(s=>s.roomNo && s.roomNo!=='Unassigned').length;
+            const vacant = db.rooms.filter(r => db.students.filter(s=>s.roomNo===r.roomNo).length < r.cap).map(r=>r.roomNo);
+            return `Abhi ${totalBeds-occ} beds khali hain. Vacant rooms: ${vacant.join(', ') || 'koi nahi'}.`;
+        }
+        
+        // Mess menu check
+        if (q.includes('menu') || q.includes('food') || q.includes('mess')) {
+            const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+            const m = db.mess.find(x=>x.day===days[new Date().getDay()]);
+            return m ? `Aaj (${m.day}) — Breakfast: ${m.b}, Lunch: ${m.l}, Dinner: ${m.d}.` : 'Mess menu available nahi hai.';
+        }
+        
+        // Fee status check
+        if (q.includes('fee') || q.includes('due') || q.includes('pay')) {
+            if (user.role === 'student') { 
+                const s=getMyData(); 
+                return `Aapki total fee ₹${s.feeTotal.toLocaleString()} hai, paid ₹${s.feePaid.toLocaleString()}, due ₹${(s.feeTotal-s.feePaid).toLocaleString()}.`; 
+            }
+            const due = db.students.reduce((a,s)=>a+(s.feeTotal-s.feePaid),0);
+            return `Total pending fees: ₹${due.toLocaleString()}. 'Fee Ledger' mein details hain.`;
+        }
+
+        // Agar local answer nahi mila, toh Groq AI se pucho
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: q })
+            });
+            const data = await res.json();
+            return data.reply || "Koi error aaya.";
+        } catch (err) {
+            return "Server se connect nahi ho pa raha.";
+        }
+    }
+    </script>
+</body>
+</html>
